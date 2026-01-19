@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BRAHMASTRA – Ultimate Website & App Sales System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+ --bg:#020617;
+ --card:#0f172a;
+ --primary:#2563eb;
+ --premium:#f59e0b;
+ --success:#22c55e;
+ --danger:#dc2626;
+ --text:#e5e7eb;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Inter,Arial;
+ background:var(--bg);
+ color:var(--text);
+}
+header{
+ padding:30px;
+ text-align:center;
+ background:linear-gradient(135deg,#2563eb,#9333ea);
+}
+section{padding:20px}
+.card{
+ background:rgba(15,23,42,.95);
+ padding:20px;
+ border-radius:18px;
+ margin-bottom:20px;
+ box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+h2{color:#38bdf8}
+label{display:block;margin-top:10px}
+input,select{
+ width:100%;
+ padding:12px;
+ margin-top:6px;
+ border-radius:12px;
+ border:none;
+}
+button{
+ margin-top:15px;
+ padding:14px 22px;
+ border:none;
+ border-radius:14px;
+ background:var(--success);
+ font-size:16px;
+ cursor:pointer;
+}
+button.premium{background:var(--premium)}
+button.danger{background:var(--danger)}
+.price{
+ font-size:26px;
+ color:var(--success);
+ font-weight:bold;
+}
+.badge{
+ display:inline-block;
+ padding:4px 10px;
+ border-radius:20px;
+ font-size:12px;
+ background:var(--premium);
+ margin-left:6px;
+}
+.flex{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.box{
+ flex:1;
+ background:#020617;
+ padding:15px;
+ border-radius:14px;
+ text-align:center;
+}
+.preview{
+ background:#fff;
+ border-radius:16px;
+ overflow:hidden;
+}
+iframe{width:100%;height:420px;border:none}
+.agreement{
+ background:#020617;
+ padding:20px;
+ border-radius:14px;
+ white-space:pre-wrap;
+ font-size:14px;
+}
+.trust{
+ background:#020617;
+ padding:15px;
+ border-radius:14px;
+ text-align:center;
+ font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🔥 BRAHMASTRA SALES SYSTEM</h1>
+<p>Agency-Level Website & App Generator • Trust Machine • Premium Closer</p>
+</header>
+
+<section>
+
+<!-- CLIENT -->
+<div class="card">
+<h2>1️⃣ Client Profile</h2>
+<input id="client" placeholder="Client Name">
+<input id="business" placeholder="Business Name">
+<input id="phone" placeholder="Phone / WhatsApp">
+<input id="email" placeholder="Email">
+</div>
+
+<!-- PACKAGES -->
+<div class="card">
+<h2>2️⃣ Select Packages <span class="badge">MOST CLIENTS GO PREMIUM</span></h2>
+
+<label>Website Package</label>
+<select id="website">
+<option value="0">No Website</option>
+<option value="30000">Starter Website – ₹30,000</option>
+<option value="35000">Business Website – ₹35,000</option>
+<option value="40000">Popular Growth Website – ₹40,000 ⭐</option>
+<option value="50000">Premium Business Website – ₹50,000 🔥</option>
+</select>
+
+<label>App Package</label>
+<select id="app">
+<option value="0">No App</option>
+<option value="55000">Starter App – ₹55,000</option>
+<option value="65000">Advanced App – ₹65,000</option>
+<option value="75000">Popular App – ₹75,000 ⭐</option>
+<option value="90000">Premium App – ₹90,000 🔥</option>
+<option value="110000">Marketplace App – ₹1,10,000</option>
+<option value="150000">Hyperlocal Delivery – ₹1,50,000</option>
+<option value="200000">Enterprise Platform – ₹2,00,000</option>
+</select>
+
+<label>Combo (Best Value)</label>
+<select id="combo">
+<option value="0">No Combo</option>
+<option value="90000">Combo 1 – Website + App ₹90,000 ⭐</option>
+<option value="115000">Combo 2 – Website + App + Ads ₹1,15,000</option>
+<option value="140000">Premium Launch Pack ₹1,40,000 🔥</option>
+</select>
+
+<label>Ads Setup</label>
+<select id="ads">
+<option value="0">No Ads</option>
+<option value="10000">Ads Setup – ₹10,000</option>
+</select>
+
+<button onclick="calc()">💰 Calculate Price</button>
+<div class="price" id="total">Total: ₹0</div>
+<p>⚠️ Only <b>2 premium slots</b> available this week</p>
+</div>
+
+<!-- CUSTOMIZATION -->
+<div class="card">
+<h2>3️⃣ Customization (Client Control)</h2>
+<select id="color">
+<option value="#2563eb">Blue</option>
+<option value="#16a34a">Green</option>
+<option value="#9333ea">Purple</option>
+<option value="#020617">Dark</option>
+</select>
+
+<select>
+<option>Animation Level: Premium</option>
+<option>Animation Level: Normal</option>
+</select>
+
+<select>
+<option>Business Type: Corporate</option>
+<option>E-commerce</option>
+<option>Education</option>
+<option>Delivery</option>
+<option>Startup</option>
+</select>
+
+<button class="premium" onclick="demo()">🚀 Generate Live Demo</button>
+</div>
+
+<!-- WEBSITE DEMO -->
+<div class="card">
+<h2>4️⃣ Website Live Demo</h2>
+<div class="preview">
+<iframe id="preview"></iframe>
+</div>
+</div>
+
+<!-- APP DEMO -->
+<div class="card">
+<h2>5️⃣ App Demo (Visual Trust)</h2>
+<div class="flex">
+<div class="box">📱 Splash Screen</div>
+<div class="box">🔐 Login / Signup</div>
+<div class="box">🏠 Dashboard</div>
+<div class="box">🛒 Orders / Services</div>
+<div class="box">🔔 Notifications</div>
+<div class="box">🧑‍💼 Admin Panel</div>
+</div>
+<p>✔ Secure • ✔ Scalable • ✔ Premium UI</p>
+</div>
+
+<!-- TRUST -->
+<div class="card">
+<h2>6️⃣ Trust & Credibility</h2>
+<div class="flex">
+<div class="trust">🔒 Secure Payments</div>
+<div class="trust">⚡ Fast Delivery</div>
+<div class="trust">📈 SEO Ready</div>
+<div class="trust">🧾 Legal Agreement</div>
+<div class="trust">⭐ 90% Clients Choose Premium</div>
+</div>
+</div>
+
+<!-- AGREEMENT -->
+<div class="card">
+<h2>7️⃣ Auto Agreement (Deal Closer)</h2>
+<button onclick="agreement()">📄 Generate Agreement</button>
+<div class="agreement" id="agree"></div>
+</div>
+
+<!-- PAYMENT -->
+<div class="card">
+<h2>8️⃣ Payment (Professional Look)</h2>
+<p>✔ Razorpay • ✔ UPI • ✔ Bank Transfer</p>
+<p><b>Advance Required:</b> 50%</p>
+<p>UPI ID: yourbusiness@upi</p>
+<button class="danger">MARK PAYMENT RECEIVED</button>
+</div>
+
+</section>
+
+<script>
+let amount=0;
+function calc(){
+ const w=+website.value;
+ const a=+app.value;
+ const c=+combo.value;
+ const adsVal=+ads.value;
+ amount=c>0?c+adsVal:w+a+adsVal;
+ total.innerText="Total: ₹"+amount.toLocaleString();
+}
+function demo(){
+ const col=color.value;
+ const biz=business.value||"Demo Business";
+ preview.srcdoc=`
+ <html><style>
+ body{margin:0;font-family:Arial}
+ header{background:${col};color:#fff;padding:40px;text-align:center}
+ section{padding:30px}
+ .card{background:#f1f5f9;padding:20px;border-radius:14px;margin-bottom:20px}
+ </style>
+ <body>
+ <header><h1>${biz}</h1><p>Premium Business Website</p></header>
+ <section>
+ <div class="card">About Us – Trusted & Professional</div>
+ <div class="card">Services – High Quality</div>
+ <div class="card">Contact – WhatsApp Enabled</div>
+ </section>
+ </body></html>`;
+}
+function agreement(){
+ agree.innerText=
+`WEBSITE & APP DEVELOPMENT AGREEMENT
+
+Client: ${client.value}
+Business: ${business.value}
+Phone: ${phone.value}
+Email: ${email.value}
+
+Total Project Cost: ₹${amount.toLocaleString()}
+
+PAYMENT TERMS:
+• 50% advance before start
+• 50% before final delivery
+• Non-refundable once work begins
+
+DELIVERY:
+Website: 3–7 working days
+App: 7–21 working days
+
+SUPPORT:
+15–30 days free support
+
+OWNERSHIP:
+Client owns final product after full payment.
+
+SIGNATURE:
+Client: ___________
+Provider: ___________
+Date: ___________`;
+}
+</script>
+
+</body>
+</html>
